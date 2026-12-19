@@ -1,14 +1,13 @@
 """Custom Callbacks for stable baselines 3 algorithms."""
 
 import os
-from typing import Any, Dict, List, Union
+from typing import Any, Dict, List
 
 import gymnasium as gym
 import numpy as np
 import pandas as pd
 from stable_baselines3.common.callbacks import EventCallback
 from stable_baselines3.common.env_util import is_wrapped
-from stable_baselines3.common.vec_env import VecEnv
 
 from sinergym.utils.constants import LOG_CALLBACK_LEVEL
 from sinergym.utils.logger import TerminalLogger

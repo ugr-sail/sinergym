@@ -2,7 +2,6 @@
 
 import os
 from importlib import resources
-from typing import List, Union
 
 import numpy as np
 

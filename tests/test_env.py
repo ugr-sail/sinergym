@@ -1,11 +1,10 @@
 import os
-from queue import Queue
 from random import sample
 
 import gymnasium as gym
 import numpy as np
 import pytest
-from gymnasium.spaces import Dict, Discrete
+from gymnasium.spaces import Dict
 
 from sinergym.utils.constants import *
 from sinergym.utils.constants import DEFAULT_5ZONE_DISCRETE_FUNCTION
