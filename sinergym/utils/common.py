@@ -15,11 +15,6 @@ import yaml
 from eppy.modeleditor import IDF
 from gymnasium.envs.registration import registry
 
-try:
-    from stable_baselines3.common.noise import NormalActionNoise
-except ImportError:
-    pass
-
 import sinergym
 from sinergym.utils.constants import LOG_COMMON_LEVEL
 from sinergym.utils.logger import TerminalLogger

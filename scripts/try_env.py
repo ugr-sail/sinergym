@@ -1,7 +1,6 @@
 import logging
 
 import gymnasium as gym
-import numpy as np
 
 import sinergym
 from sinergym.utils.logger import TerminalLogger
