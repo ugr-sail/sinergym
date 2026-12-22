@@ -1,0 +1,11 @@
+name: surrogate_acoplamiento
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.4.5
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.6.0
+      - gymnasium

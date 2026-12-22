@@ -11,6 +11,7 @@ import numpy as np
 import yaml
 
 from sinergym.envs.eplus_env import EplusEnv
+from sinergym.envs.surrogate_env import SurrogateEnv
 from sinergym.utils.common import import_from_path
 
 # ---------------------------------------------------------------------------- #
@@ -163,6 +164,12 @@ def env_representer(dumper, obj):
     return dumper.represent_mapping('!EplusEnv', mapping)
 
 
+def surrogate_env_representer(dumper, obj):
+    env = obj.unwrapped
+    mapping = env.to_dict()
+    return dumper.represent_mapping('!SurrogateEnv', mapping)
+
+
 def env_constructor(loader, node):
     values = loader.construct_mapping(node, deep=True)
     # return EplusEnv.from_dict(values)
@@ -209,3 +216,5 @@ def create_sinergym_yaml_serializers():
     # --------------------------- Sinergym environments -------------------------- #
     yaml.add_representer(EplusEnv, env_representer)
     yaml.add_constructor('!EplusEnv', env_constructor, Loader=yaml.FullLoader)
+    yaml.add_representer(SurrogateEnv, surrogate_env_representer)
+    yaml.add_constructor('!SurrogateEnv', env_constructor, Loader=yaml.FullLoader)

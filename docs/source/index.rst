@@ -85,6 +85,7 @@ If you use *Sinergym* in your work, please, cite our `paper <https://www.science
    pages/architecture.rst
    pages/environments.rst
    pages/environments_registration.rst
+   pages/surrogate.rst
    pages/serialization.rst
    pages/custom_callbacks.rst
    pages/logging.rst

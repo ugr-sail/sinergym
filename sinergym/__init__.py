@@ -123,13 +123,20 @@ def register_envs_from_yaml(yaml_path: str):
     # configurations = Dict [key=environment_id, value=env_kwargs dict]
     configurations = convert_conf_to_env_parameters(conf)
 
+    # Environments with a surrogate model of the building instead of EnergyPlus
+    entry_point = conf.get('entry_point') or (
+        'sinergym.envs:SurrogateEnv'
+        if conf.get('surrogate')
+        else 'sinergym.envs:EplusEnv'
+    )
+
     for env_id, env_kwargs in configurations.items():
 
         if not conf.get('only_discrete', False):
 
             register(
                 id=env_id,
-                entry_point='sinergym.envs:EplusEnv',
+                entry_point=entry_point,
                 # additional_wrappers=additional_wrappers,
                 # order_enforce=False,
                 # disable_env_checker=True,
@@ -165,7 +172,7 @@ def register_envs_from_yaml(yaml_path: str):
 
             register(
                 id=env_id.replace('continuous', 'discrete'),
-                entry_point='sinergym.envs:EplusEnv',
+                entry_point=entry_point,
                 additional_wrappers=additional_wrappers,
                 # order_enforce=False,
                 # disable_env_checker=True,
@@ -187,11 +194,18 @@ for root, dirs, files in os.walk(configuration_path):
 # ---------------- Available Sinergym environment's ids getter --------------- #
 
 
-def ids():
+def ids(surrogate: bool = False):
+    """Ids of the registered Sinergym environments.
+
+    Args:
+        surrogate (bool): If True, ids of the environments that use a surrogate model of the
+            building (prefix 'Surrogate') instead of the EnergyPlus ones (prefix 'Eplus').
+    """
+    prefix = 'Surrogate' if surrogate else 'Eplus'
     return [
         env_id
         for env_id in gym.envs.registration.registry.keys()  # type: ignore
-        if env_id.startswith('Eplus')
+        if env_id.startswith(prefix)
     ]
 
 

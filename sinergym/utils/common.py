@@ -556,8 +556,10 @@ def convert_conf_to_env_parameters(conf: Dict[str, Any]) -> Dict[str, Dict[str, 
                 len(weather_keys)} keys')
         raise ValueError
 
-    # Base ID and kwargs
-    base_id = 'Eplus-' + conf['id_base']
+    # Base ID and kwargs (environments with a surrogate model instead of EnergyPlus use
+    # the 'Surrogate' prefix by default)
+    id_prefix = conf.get('id_prefix') or ('Surrogate' if conf.get('surrogate') else 'Eplus')
+    base_id = f'{id_prefix}-' + conf['id_base']
     base_kwargs = {
         'building_file': conf['building_file'],
         'action_space': eval(conf['action_space']),
@@ -572,6 +574,8 @@ def convert_conf_to_env_parameters(conf: Dict[str, Any]) -> Dict[str, Dict[str, 
         'max_ep_store': conf['max_ep_store'],
         'building_config': conf.get('building_config'),
     }
+    if conf.get('surrogate'):
+        base_kwargs['surrogate_config'] = conf['surrogate']
 
     weather_variability = conf.get('weather_variability')
     # Convert lists to tuples for consistency

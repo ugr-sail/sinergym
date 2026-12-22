@@ -1,0 +1,107 @@
+{
+ "eplus2": [
+  {
+   "sim": "eplus",
+   "timesteps_per_hour": 2,
+   "repeat": 0,
+   "steps": 10176,
+   "decisions": 10176.0,
+   "reset_seconds": 1.9268604870012496,
+   "step_seconds": 7.347035099002824,
+   "ms_per_decision": 0.7219963737227617,
+   "network_seconds": 0.0
+  },
+  {
+   "sim": "eplus",
+   "timesteps_per_hour": 2,
+   "repeat": 1,
+   "steps": 10176,
+   "decisions": 10176.0,
+   "reset_seconds": 1.8335469879966695,
+   "step_seconds": 7.315320068999426,
+   "ms_per_decision": 0.718879723761736,
+   "network_seconds": 0.0
+  },
+  {
+   "sim": "eplus",
+   "timesteps_per_hour": 2,
+   "repeat": 2,
+   "steps": 10176,
+   "decisions": 10176.0,
+   "reset_seconds": 1.8338614630010852,
+   "step_seconds": 7.2844824560015695,
+   "ms_per_decision": 0.7158492979561291,
+   "network_seconds": 0.0
+  }
+ ],
+ "eplus12": [
+  {
+   "sim": "eplus",
+   "timesteps_per_hour": 12,
+   "repeat": 0,
+   "steps": 61056,
+   "decisions": 10176.0,
+   "reset_seconds": 4.967196944999159,
+   "step_seconds": 23.718977847998758,
+   "ms_per_decision": 2.3308743954401296,
+   "network_seconds": 0.0
+  },
+  {
+   "sim": "eplus",
+   "timesteps_per_hour": 12,
+   "repeat": 1,
+   "steps": 61056,
+   "decisions": 10176.0,
+   "reset_seconds": 4.968720099997881,
+   "step_seconds": 23.59915745500257,
+   "ms_per_decision": 2.3190995926692777,
+   "network_seconds": 0.0
+  },
+  {
+   "sim": "eplus",
+   "timesteps_per_hour": 12,
+   "repeat": 2,
+   "steps": 61056,
+   "decisions": 10176.0,
+   "reset_seconds": 4.970593750000262,
+   "step_seconds": 23.785155910998583,
+   "ms_per_decision": 2.3373777428261184,
+   "network_seconds": 0.0
+  }
+ ],
+ "surrogate2": [
+  {
+   "sim": "surrogate",
+   "timesteps_per_hour": 2,
+   "repeat": 0,
+   "steps": 10128,
+   "decisions": 10128.0,
+   "reset_seconds": 0.16232880700044916,
+   "step_seconds": 6.519984246999229,
+   "ms_per_decision": 0.6437583182266221,
+   "network_seconds": 5.08059902889363
+  },
+  {
+   "sim": "surrogate",
+   "timesteps_per_hour": 2,
+   "repeat": 1,
+   "steps": 10128,
+   "decisions": 10128.0,
+   "reset_seconds": 0.16435020700009773,
+   "step_seconds": 6.454827059998934,
+   "ms_per_decision": 0.6373249466823592,
+   "network_seconds": 5.034076228224876
+  },
+  {
+   "sim": "surrogate",
+   "timesteps_per_hour": 2,
+   "repeat": 2,
+   "steps": 10128,
+   "decisions": 10128.0,
+   "reset_seconds": 0.1641051519982284,
+   "step_seconds": 6.4256602990026295,
+   "ms_per_decision": 0.6344451322080006,
+   "network_seconds": 5.010312058049749
+  }
+ ]
+}

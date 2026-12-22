@@ -10,6 +10,7 @@ EnergyPlus*/
 
 # Simulation outputs
 Eplus-*/
+Surrogate-*/
 Sinergym_output/
 
 #Socket.cfg in tests
